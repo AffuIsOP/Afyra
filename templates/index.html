@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section Start -->
+<section class="hero-section hero-2 bg-cover">
+    <div class="top-shape">
+        <img src="{{ url_for('static', filename='img/home-2/hero/left-shape.png') }}" alt="img">
+    </div>
+    <div class="top-line">
+        <img src="{{ url_for('static', filename='img/home-2/hero/top-line.png') }}" alt="img">
+    </div>
+    <div class="bottom-shape">
+        <img src="{{ url_for('static', filename='img/home-2/hero/bottom-shape.png') }}" alt="img">
+    </div>
+    <div class="left-shape float-bob-y">
+        <img src="{{ url_for('static', filename='img/home-2/hero/left-2.png') }}" alt="img">
+    </div>
+    <div class="right-shape">
+        <img src="{{ url_for('static', filename='img/home-2/hero/right-shape.png') }}" alt="img">
+    </div>
+    <div class="right-shape2 float-bob-y">
+        <img src="{{ url_for('static', filename='img/home-2/hero/right-shape2.png') }}" alt="img">
+    </div>
+    <div class="game-controll float-bob-x">
+        <img src="{{ url_for('static', filename='img/home-2/hero/game-controll.png') }}" alt="">
+    </div>
+    <div class="game-controll-bg">
+        <img src="{{ url_for('static', filename='img/home-2/hero/game-controll-bg.png') }}" alt="img">
+    </div>
+    <div class="right-shape-3">
+        <img src="{{ url_for('static', filename='img/home-2/hero/shape-5.png') }}" alt="img">
+    </div>
+    <div class="blur-shape">
+        <img src="{{ url_for('static', filename='img/home-2/hero/blur.png') }}" alt="img">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="hero-content">
+                    <span class="sub-title subtitle tz-sub-tilte tz-sub-anim text-uppercase tx-subTitle">
+                        interactive python flask games . .
+                    </span>
+                    <h1 class="hero_title tv_hero_title hero_title_1">
+                        python <span>Game Web</span>
+                    </h1>
+                    <div class="hero-sub-content">
+                        <p class="wow fadeInUp" data-wow-delay=".5s">
+                            A web-based gaming platform built using Python and Flask,
+                            featuring a Snake Game with leaderboard and a Typing Speed Test
+                            to measure accuracy and speed.
+                        </p>
+                        <a href="{{ url_for('contact') }}" class="theme-btn style-2 wow fadeInUp" data-wow-delay=".7s">
+                            <span class="left-line"></span>
+                            know more
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                fill="none">
+                                <path
+                                    d="M9.41099 8.46917L1.88219 16L0 14.1166L7.53013 6.58846L0.941096 0H16V15.0576L9.41099 8.46917Z"
+                                    fill="#0B0E13" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Brand Section Start -->
+<div class="brand-section-2 section-padding fix">
+    <div class="container">
+        <div class="swiper brand-slider-2">
+            <div class="swiper-wrapper">
+                {% for i in range(1, 8) %}
+                <div class="swiper-slide">
+                    <div class="brand-image-2">
+                        <img src="{{ url_for('static', filename='img/home-2/brand/brand-0' ~ i ~ '.png') }}" alt="img">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Section Start -->
+<section class="about-section-2 section-padding pt-0 fix">
+    <div class="about-shape-1">
+        <img src="{{ url_for('static', filename='img/home-2/about/about-shape-1.png') }}" alt="img">
+    </div>
+    <div class="container">
+        <div class="about-wrapper-2">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-iamge wow fadeInUp" data-wow-delay=".3s">
+                        <img src="{{ url_for('static', filename='img/home-2/about/aout-01.jpg') }}" alt="img">
+                        <div class="line-shape">
+                            <img src="{{ url_for('static', filename='img/home-2/about/line-shape.png') }}" alt="img">
+                        </div>
+                        <div class="text-shape float-bob-y">
+                            <img src="{{ url_for('static', filename='img/home-2/about/text-shape.png') }}" alt="img">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <div class="section-title mb-0">
+                            <h6 class="subtitle tz-sub-tilte tz-sub-anim text-uppercase tx-subTitle">
+                                about our python game zone
+                            </h6>
+                            <h2 class="tx-title sec_title tz-itm-title tz-itm-anim">
+                                More Than Just Games We Build Skills Through Interactive Play
+                            </h2>
+                        </div>
+                        <p class="about-text wow fadeInUp" data-wow-delay=".5s">
+                            This platform is developed using Python and Flask, combining logic-based
+                            gameplay and real-time interaction. It includes a Snake Game with a
+                            leaderboard system and a Typing Speed Test to evaluate speed and accuracy.
+                        </p>
+                        <div class="counter-wrap-2">
+                            <div class="counter-item-2 wow fadeInUp" data-wow-delay=".2s">
+                                <h2><span class="gt-count">2</span> +</h2>
+                                <p>WEB GAMES</p>
+                            </div>
+                            <div class="counter-item-2 wow fadeInUp" data-wow-delay=".4s">
+                                <h2><span class="gt-count">1</span> +</h2>
+                                <p>LEADERBOARD</p>
+                            </div>
+                            <div class="counter-item-2 wow fadeInUp" data-wow-delay=".6s">
+                                <h2><span class="gt-count">1</span> +</h2>
+                                <p>TYPING TEST</p>
+                            </div>
+                            <div class="counter-item-2 style-2 wow fadeInUp" data-wow-delay=".8s">
+                                <h2><span class="gt-count">100</span> %</h2>
+                                <p>PYTHON BASED</p>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('about') }}" class="theme-btn style-2 wow fadeInUp" data-wow-delay=".9s">
+                            <span class="left-line"></span>
+                            About More Us
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                fill="none">
+                                <path
+                                    d="M9.41099 8.46917L1.88219 16L0 14.1166L7.53013 6.58846L0.941096 0H16V15.0576L9.41099 8.46917Z"
+                                    fill="#0B0E13"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Section Start -->
+<section class="video-section-2 parallaxie fix section-padding bg-cover video-bg">
+    <div class="video-info-items">
+        <h2 class="title">Born to Game</h2>
+        <a href="" class="video-btn ripple video-popup">
+            <i class="fa-solid fa-play"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Gaming Section Start -->
+<section class="gaming-exciting-section fix section-padding">
+    <div class="container">
+        <div class="section-title-area">
+            <div class="section-title">
+                <h6 class="subtitle tz-sub-tilte tz-sub-anim  text-uppercase tx-subTitle">Fun Games</h6>
+                <h2 class="tx-title sec_title  tz-itm-title tz-itm-anim">Most Exciting Games</h2>
+            </div>
+            <a href="{{ url_for('game') }}" class="gt-theme-btn gt-style-border">view all games</a>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="gaming-exciting-card-item">
+                    <div class="gaming-image">
+                        <img src="{{ url_for('static', filename='img/snake-game.png') }}" alt="img">
+                    </div>
+                    <div class="gaming-content">
+                        <ul class="date-list">
+                            <li><i class="fa-solid fa-gamepad"></i> Classic Snake Game</li>
+                        </ul>
+                        <h4>
+                            <a
+                                href="{% if session.get('user') %}{{ url_for('snakegame') }}{% else %}{{ url_for('login') }}{% endif %}">
+                                Snake Game - How Long Can You Survive?
+                            </a>
+                        </h4>
+
+                        <a href="{% if session.get('user') %}{{ url_for('snakegame') }}{% else %}{{ url_for('login') }}{% endif %}"
+                            class="gt-theme-btn gt-style-border">
+                            View Game
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="gaming-exciting-card-item">
+                    <div class="gaming-image">
+                        <img src="{{ url_for('static', filename='img/typing-test-game.png') }}" alt="img">
+                    </div>
+                    <div class="gaming-content">
+                        <ul class="date-list">
+                            <li><i class="fa-solid fa-keyboard"></i> Typing Speed Test</li>
+                        </ul>
+                        <h4>
+                            <a
+                                href="{% if session.get('user') %}{{ url_for('typingtest') }}{% else %}{{ url_for('login') }}{% endif %}">
+                                Typing Test Game - How Fast Can You Type?
+                            </a>
+                        </h4>
+
+                        <a href="{% if session.get('user') %}{{ url_for('typingtest') }}{% else %}{{ url_for('login') }}{% endif %}"
+                            class="gt-theme-btn gt-style-border">
+                            View Game
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}

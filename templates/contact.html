@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<!-- GT Breadcrumb Section Start -->
+<div class="gt-breadcrumb-wrapper bg-cover gt-breadcrumb-bg">
+
+    <div class="gt-left-shape">
+        <img src="{{ url_for('static', filename='img/shape-1.png') }}" alt="img">
+    </div>
+
+    <div class="gt-right-shape">
+        <img src="{{ url_for('static', filename='img/shape-2.png') }}" alt="img">
+    </div>
+
+    <div class="gt-blur-shape">
+        <img src="{{ url_for('static', filename='img/breadcrumb-shape.png') }}" alt="img">
+    </div>
+
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">Contact Us</h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                </li>
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        home :
+                    </a>
+                </li>
+                <li class="color">
+                    Contact Us
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- GT Contact Section Start -->
+<section class="gt-contact-us-section section-padding fix">
+    <div class="container">
+        <div class="gt-contact-us-wrapper">
+            <div class="row g-4">
+
+                <!-- Contact Form -->
+                <div class="col-lg-8">
+                    <div class="gt-comment-form-wrap">
+                        <h4>We're Here to Help!</h4>
+                        <p>Your email address will not be published. Required fields are marked *</p>
+
+                        <form action="{{ url_for('contact') }}" id="contact-form" method="POST">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="form-clt">
+                                        <span>Your Name</span>
+                                        <input type="text" name="name" placeholder="Your Name" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="form-clt">
+                                        <span>Your Email</span>
+                                        <input type="email" name="email" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="form-clt">
+                                        <span>Write Message</span>
+                                        <textarea name="message" placeholder="Type your message" required></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <button type="submit" class="theme-btn boder-10">
+                                        Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4">
+                    <div class="gt-contact-bg bg-cover contact-bg">
+
+                        <div class="gt-contact-content">
+                            <h3>Need Any Help</h3>
+                            <p>Need Any Help, Call Us 24/7 Full Support</p>
+
+                            <div class="gt-contact-item">
+                                <div class="gt-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <ul class="gt-list">
+                                    <li><span>Call Us:</span></li>
+                                    <li><a href="tel:+0094382229540">+009 438 222 9540</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="gt-contact-item">
+                                <div class="gt-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <ul class="gt-list">
+                                    <li><span>Mail Us</span></li>
+                                    <li>
+                                        <a href="mailto:infor@xridergamil.com">
+                                            infor@xridergamil.com
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="gt-contact-item mb-0">
+                                <div class="gt-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <ul class="gt-list">
+                                    <li><span>Location:</span></li>
+                                    <li>Toronto, Montreal, City</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gt-bg-image">
+                        <img src="{{ url_for('static', filename='img/inner-page/contact-bg.jpg') }}" alt="img">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GT Map Section Start -->
+<div class="gt-map-section fix">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="gt-map-items">
+                    <div class="googpemap">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6678.7619084840835!2d144.9618311901502!3d-37.81450084255415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b4758afc1d%3A0x3119cc820fdfc62e!2sEnvato!5e0!3m2!1sen!2sbd!4v1641984054261!5m2!1sen!2sbd"
+                            style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

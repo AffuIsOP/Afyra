@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Typing Speed Test{% endblock %}
+
+{% block content %}
+
+
+<!-- GT Team Section Start -->
+<section class="gt-team-section section-padding fix">
+    <div class="container">
+        <div class="gt-team-wrapper gt-style-2">
+            <div class="row g-4">
+
+                <!-- LEFT PANEL : MENU  -->
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <div class="team-single-style-2 mt-0 sgx-panel">
+                        <div class="team-bg">
+                            <img src="static/img/home-2/hero/blur.png" alt="img">
+                        </div>
+
+                        <div class="sgx-panel__inner">
+
+                            <div class="sgx-title">TYPING SPEED TEST</div>
+
+                            <!-- <form method="post" id="sgxGameForm">
+                                <input type="hidden" name="score" id="sgxScoreInput">
+
+                                <div class="sgx-row">
+                                    <div class="sgx-label">Difficulty</div>
+                                    <select name="difficulty" id="sgxDifficulty" class="sgx-select"
+                                        onchange="document.getElementById('sgxGameForm').submit()">
+                                        <option value="easy" selected>Easy</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="hard">Hard</option>
+                                    </select>
+                                </div>
+
+                                <div class="sgx-actions">
+                                    <button type="button" id="sgxStartBtn"
+                                        class="sgx-btn sgx-btn--primary">Start</button>
+                                    <button type="button" id="sgxStartBtn" class="sgx-btn sgx-btn--ghost">Reset</button>
+                                </div>
+                            </form> -->
+
+                            <div class="sgx-label">Results</div>
+
+
+                            <div class="sgx-stats">
+
+                                <div class="sgx-stat">
+                                    <div class="d-flex justify-content-between">
+                                        <div class="sgx-stat__column">
+                                            <div class="sgx-stat__k">Accuracy</div>
+                                            <div class="sgx-stat__v" id="sgxAccuracy">0%</div>
+                                        </div>
+
+                                        <div class="sgx-stat__column">
+                                            <div class="sgx-stat__k">WPM</div>
+                                            <div class="sgx-stat__v" id="sgxWPM">0</div>
+                                        </div>
+
+                                        <div class="sgx-stat__column">
+                                            <div class="sgx-stat__k">Errors</div>
+                                            <div class="sgx-stat__v" id="sgxErrors">0</div>
+                                        </div>
+
+                                        <div class="sgx-stat__column">
+                                            <div class="sgx-stat__k">Time</div>
+                                            <div class="sgx-stat__v" id="sgxTime">0s</div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sgx-divider"></div>
+
+
+
+                            <div class="sgx-hint">
+                                Controls: <b>Type the words shown on the screen</b><br>
+                                Try to type as fast and accurately as possible!<br>
+                                <br>
+                                <b>Tip:</b> Keep an eye on your WPM and accuracy to improve your typing speed!
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL : GAME -->
+                <div class="col-xl-8 col-lg-8 col-md-8">
+                    <div class="team-single-style-2 mt-0 sgx-game">
+
+                        <div class="sgx-game__inner">
+
+                            <div class="sgx-game__top">
+                                <div class="sgx-badge">Player: {{ user.username }}</div>
+
+                                <div id="sgxStatus" class="sgx-status">
+                                    Capitalization doesn’t matter in this typing test.
+                                </div>
+                            </div>
+
+                            <div class="sgx-instructions">
+                                <p id="sgxSentence">{{ sentence }}</p>
+
+                            </div>
+
+                            <textarea id="sgxInput" class="sgx-textarea" placeholder="Start typing here..."></textarea>
+
+                            <button type="button" id="sgxSubmitBtn" class="sgx-btn sgx-btn--primary">Submit</button>
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    let startTime = null;
+    let isSubmitted = false;
+
+    // Elements
+    const inputEl = document.getElementById("sgxInput");
+    const submitBtn = document.getElementById("sgxSubmitBtn");
+    const timeEl = document.getElementById("sgxTime");
+    const wpmEl = document.getElementById("sgxWPM");
+    const accuracyEl = document.getElementById("sgxAccuracy");
+    const errorsEl = document.getElementById("sgxErrors");
+
+    // Start timer on first input
+    inputEl.addEventListener("input", () => {
+        if (!startTime) {
+            startTime = Date.now();
+        }
+    });
+
+    // Submit test
+    function submitTest() {
+        if (isSubmitted || !startTime) return;
+        isSubmitted = true;
+
+        const endTime = Date.now();
+        const timeTaken = ((endTime - startTime) / 1000).toFixed(2);
+        timeEl.innerText = timeTaken + "s";
+
+        fetch("/typingtest/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: inputEl.value
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                wpmEl.innerText = data.wpm;
+                accuracyEl.innerText = data.accuracy + "%";
+                errorsEl.innerText = data.errors;
+            })
+            .catch(err => {
+                console.error("Error submitting typing test:", err);
+            });
+    }
+
+    // Button click
+    submitBtn.addEventListener("click", submitTest);
+
+    // Auto-submit when sentence is fully typed (optional but nice)
+    const sentenceLength = document.getElementById("sgxSentence").innerText.length;
+    inputEl.addEventListener("input", () => {
+        if (inputEl.value.length >= sentenceLength) {
+            submitTest();
+        }
+    });
+</script>
+
+
+
+
+{% endblock %}

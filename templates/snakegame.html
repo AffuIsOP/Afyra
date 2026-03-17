@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Snake Game{% endblock %}
+
+{% block content %}
+
+
+<!-- GT Team Section Start -->
+<section class="gt-team-section section-padding fix">
+    <div class="container">
+        <div class="gt-team-wrapper gt-style-2">
+            <div class="row g-4">
+
+                <!-- LEFT PANEL : MENU + LEADERBOARD -->
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <div class="team-single-style-2 mt-0 sgx-panel">
+                        <div class="team-bg">
+                            <img src="static/img/home-2/hero/blur.png" alt="img">
+                        </div>
+
+                        <div class="sgx-panel__inner">
+
+                            <div class="sgx-title">Game Menu</div>
+
+                            <form method="post" id="sgxGameForm">
+                                <input type="hidden" name="score" id="sgxScoreInput">
+
+                                <div class="sgx-row">
+                                    <div class="sgx-label">Difficulty</div>
+                                    <select name="difficulty" id="sgxDifficulty" class="sgx-select"
+                                        onchange="document.getElementById('sgxGameForm').submit()">
+                                        <option value="easy" {% if current_difficulty=='easy' %}selected{% endif %}>Easy
+                                        </option>
+
+                                        <option value="medium" {% if current_difficulty=='medium' %}selected{% endif %}>
+                                            Medium</option>
+
+                                        <option value="hard" {% if current_difficulty=='hard' %}selected{% endif %}>Hard
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="sgx-actions">
+                                    <button type="button" id="sgxStartBtn"
+                                        class="sgx-btn sgx-btn--primary">Start</button>
+                                    <button type="button" id="sgxRestartBtn"
+                                        class="sgx-btn sgx-btn--ghost">Restart</button>
+                                </div>
+                            </form>
+
+                            <div class="sgx-stats">
+                                <div class="sgx-stat">
+                                    <div class="sgx-stat__k">Score</div>
+                                    <div id="sgxScore" class="sgx-stat__v">0</div>
+                                </div>
+                            </div>
+
+                            <div class="sgx-divider"></div>
+
+                            <div class="sgx-title">
+                                Leaderboard ({{ current_difficulty }})
+                            </div>
+
+
+
+                            <div class="sgx-leaderboard">
+
+                                {% if leaderboard[current_difficulty] %}
+
+                                {% for entry in leaderboard[current_difficulty] %}
+
+                                <div class="sgx-lb-row">
+
+                                    <div class="sgx-lb-rank">#{{ loop.index }}</div>
+
+                                    <div class="sgx-lb-user">
+                                        <img src="{{ url_for('static', filename='img/avatars/' ~ entry.avatar) }}"
+                                            class="sgx-lb-avatar">
+
+                                        <span class="sgx-lb-name">{{ entry.username }}</span>
+                                    </div>
+
+                                    <div class="sgx-lb-score">{{ entry.score }}</div>
+
+                                </div>
+
+                                {% endfor %}
+
+                                {% else %}
+
+                                <div class="sgx-empty">No scores yet</div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="sgx-hint">
+                                Controls: <b>Arrow Keys</b> / <b>WASD</b><br>
+                                Avoid walls and yourself!
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL : GAME -->
+                <div class="col-xl-8 col-lg-8 col-md-8">
+                    <div class="team-single-style-2 mt-0 sgx-game">
+
+                        <div class="sgx-game__inner">
+
+                            <div class="sgx-game__top">
+                                <div class="sgx-badge">Player: {{ user.username }}</div>
+                                <div id="sgxStatus" class="sgx-status">
+                                    Choose difficulty and press Start
+                                </div>
+                            </div>
+
+                            <div class="sgx-canvas-wrap">
+                                <canvas id="sgxCanvas" width="560" height="560"></canvas>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

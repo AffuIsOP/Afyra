@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Our Games{% endblock %}
+
+{% block content %}
+<!-- GT Breadcrunb Section Start -->
+<div class="gt-breadcrumb-wrapper bg-cover gt-breadcrumb-bg">
+    <div class="gt-left-shape">
+        <img src="{{ url_for('static', filename='img/shape-1.png') }}" alt="img">
+    </div>
+    <div class="gt-right-shape">
+        <img src="{{ url_for('static', filename='img/shape-2.png') }}" alt="img">
+    </div>
+    <div class="gt-blur-shape">
+        <img src="{{ url_for('static', filename='img/breadcrumb-shape.png') }}" alt="img">
+    </div>
+    <div class="container">
+        <div class="gt-page-heading">
+            <div class="gt-breadcrumb-sub-title">
+                <h1 class="wow fadeInUp" data-wow-delay=".3s">our games</h1>
+            </div>
+            <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                </li>
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        home :
+                    </a>
+                </li>
+                <li class="color">
+                    our games
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- GT Game Section Start -->
+<section class="gt-game-section-5 section-padding fix">
+    <div class="container-fluid">
+        <div class="row justify-content-center g-4">
+            <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                <div class="gt-gaming-card-item-5 mt-0">
+                    <div class="gt-gaming-image">
+                        <img src="{{ url_for('static', filename='img/snake-game.png') }}" alt="img">
+                        <a href="{% if session.get('user') %}{{ url_for('snakegame') }}{% else %}{{ url_for('login') }}{% endif %}"
+                            class="icon">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <div class="gt-gaming-content">
+                            <h6>arcade</h6>
+                            <h3>
+                                <a
+                                    href="{% if session.get('user') %}{{ url_for('snakegame') }}{% else %}{{ url_for('login') }}{% endif %}">
+                                    Classic Snake Game
+                                </a>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+                <div class="gt-gaming-card-item-5 mt-0">
+                    <div class="gt-gaming-image">
+                        <img src="{{ url_for('static', filename='img/typing-test-game.png') }}" alt="img">
+                        <a href="{% if session.get('user') %}{{ url_for('typingtest') }}{% else %}{{ url_for('login') }}{% endif %}"
+                            class="icon">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <div class="gt-gaming-content">
+                            <h6>educational</h6>
+                            <h3>
+                                <a
+                                    href="{% if session.get('user') %}{{ url_for('typingtest') }}{% else %}{{ url_for('login') }}{% endif %}">
+                                    Typing Speed Test
+                                </a>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

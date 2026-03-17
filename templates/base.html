@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Affu">
+    <title>Afyra | {% block title %}{% endblock %}</title>
+
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.svg') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animate.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/magnific-popup.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/meanmenu.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/swiper-bundle.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nice-select.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+    <div id="preloader" class="preloader">
+        <div class="animation-preloader">
+            <div class="spinner">
+            </div>
+            <div class="txt-loading">
+                <span data-text-preloader="A" class="letters-loading">
+                    A
+                </span>
+                <span data-text-preloader="F" class="letters-loading">
+                    F
+                </span>
+                <span data-text-preloader="Y" class="letters-loading">
+                    Y
+                </span>
+                <span data-text-preloader="R" class="letters-loading">
+                    R
+                </span>
+                <span data-text-preloader="A" class="letters-loading">
+                    A
+                </span>
+            </div>
+            <p class="text-center">Loading</p>
+        </div>
+        <div class="loader">
+            <div class="row">
+                <div class="col-3 loader-section section-left">
+                    <div class="bg"></div>
+                </div>
+                <div class="col-3 loader-section section-left">
+                    <div class="bg"></div>
+                </div>
+                <div class="col-3 loader-section section-right">
+                    <div class="bg"></div>
+                </div>
+                <div class="col-3 loader-section section-right">
+                    <div class="bg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="gt-back-top" class="gt-back-to-top show">
+        <i class="fa-regular fa-arrow-up"></i>
+    </button>
+
+    <div class="mouseCursor cursor-outer"></div>
+    <div class="mouseCursor cursor-inner"></div>
+
+    <div class="fix-area">
+        <div class="offcanvas__info style-2">
+            <div class="offcanvas__wrapper">
+                <div class="offcanvas__content">
+                    <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                        <div class="offcanvas__logo">
+                            <a href="{{ url_for('home') }}">
+                                <img src="{{ url_for('static', filename='img/logo/black-logo.svg') }}" alt="logo-img">
+                            </a>
+                        </div>
+                        <div class="offcanvas__close">
+                            <button>
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text d-none d-xl-block">
+                        AFYRA Mini Games brings fast, fun challenges built for everyone. Test your reflexes in the
+                        classic Snake game with a live leaderboard, or sharpen your skills with our Typing Speed Test.
+                        Compete, improve, and climb the ranks — all in one place.
+                    </p>
+
+                    <div class="mobile-menu fix mb-3"></div>
+                    <div class="sideber-image">
+                        <img src="{{ url_for('static', filename='img/header/sideber.jpg') }}" alt="img">
+                    </div>
+                    <div class="offcanvas__contact">
+                        <h4>Contact Info</h4>
+                        <ul>
+                            <li class="d-flex align-items-center">
+                                <div class="offcanvas__contact-icon">
+                                    <i class="fal fa-map-marker-alt"></i>
+                                </div>
+                                <div class="offcanvas__contact-text">
+                                    <a target="_blank"
+                                        href="https://www.google.com/maps/search/ST-16+University+Rd+Block+5+Gulshan-e-Iqbal+Karachi+Sindh+Pakistan">
+                                        ST-16 University Road, Block 5, Gulshan-e-Iqbal, Karachi, Sindh, Pakistan
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <div class="offcanvas__contact-icon mr-15">
+                                    <i class="fal fa-envelope"></i>
+                                </div>
+                                <div class="offcanvas__contact-text contact-txt-email">
+                                    <a href="mailto:safnan123456@gmail.com">safnan123456@gmail.com</a>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <div class="offcanvas__contact-icon mr-15">
+                                    <i class="far fa-phone"></i>
+                                </div>
+                                <div class="offcanvas__contact-text">
+                                    <a href="https://wa.me/923092486110">+92 309 2486110</a>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="social-icon d-flex align-items-center">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="offcanvas__overlay"></div>
+
+    <header id="header-sticky" class="header-2">
+        <div class="container-fluid">
+            <div class="mega-menu-wrapper">
+                <div class="header-main">
+                    <div class="header-left">
+                        <div class="header__hamburger d-xl-block my-auto">
+                            <div class="sidebar__toggle">
+                                <img src="{{ url_for('static', filename='img/logo/ber.svg') }}" alt="">
+                            </div>
+                        </div>
+                        <div class="logo">
+                            <a href="{{ url_for('home') }}" class="header-logo">
+                                <img src="{{ url_for('static', filename='img/logo/black-logo.svg') }}" alt="logo-img">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="header-right d-flex justify-content-end align-items-center mt-0">
+                        <div class="mean__menu-wrapper">
+                            <div class="main-menu">
+                                <nav id="mobile-menu">
+                                    <ul>
+                                        <li>
+                                            <a href="{{ url_for('home') }}">Home</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ url_for('about') }}">About</a>
+                                        </li>
+                                        <li class="has-dropdown">
+                                            <a href="{{ url_for('game') }}">
+                                                Games
+                                            </a>
+                                            {% if session.get("user") %}
+                                            <ul class="submenu">
+                                                <li class="has-dropdown">
+                                                    <a href="{{ url_for('snakegame') }}">
+                                                        Snake Game
+                                                    </a>
+                                                </li>
+                                                <li class="has-dropdown">
+                                                    <a href="{{ url_for('typingtest') }}">
+                                                        Typing Speed Test
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            {% endif %}
+
+                                        </li>
+                                        <li><a href="{{ url_for('faq') }}">Faq</a></li>
+                                        {% if session.get("user") %}
+                                        <li class="has-dropdown">
+                                            <a href="{{ url_for('home') }}">
+                                                Profile
+                                            </a>
+                                            <ul class="submenu">
+                                                <li>
+                                                    <a href="{{ url_for('logout') }}">Logout</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        {% else %}
+                                        <li>
+                                            <a href="{{ url_for('login') }}">Login</a>
+                                        </li>
+                                        {% endif %}
+
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="header-right-icon">
+                            <a href="#" class="main-header__search search-toggler">
+                                <i class="fa-regular fa-magnifying-glass"></i>
+                            </a>
+                            <div class="header-button">
+                                <a href="{{ url_for('contact') }}" class="theme-btn style-2">
+                                    <span class="left-line"></span>
+                                    get in touch
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                        fill="none">
+                                        <path
+                                            d="M9.41099 8.46917L1.88219 16L0 14.1166L7.53013 6.58846L0.941096 0H16V15.0576L9.41099 8.46917Z"
+                                            fill="#0B0E13"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="header__hamburger d-xl-none d-xl-block my-auto">
+                                <div class="sidebar__toggle">
+                                    <img src="{{ url_for('static', filename='img/logo/dot-ber.svg') }}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <div class="search-popup__content">
+            <form role="search" method="get" class="search-popup__form" action="#">
+                <input type="text" id="search" name="search" placeholder="Search Here...">
+                <button type="submit" aria-label="search submit" class="search-btn">
+                    <span><i class="fa-regular fa-magnifying-glass"></i></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            {% block content %}{% endblock %}
+
+
+
+            <!-- CTA Section Start -->
+            <section class="cta-contact-section section-padding pb-0">
+                <div class="container">
+                    <div class="cta-wrapper">
+                        <div class="content wow fadeInUp" data-wow-delay=".3s">
+                            <p>Have any questions?</p>
+                            <h3>
+                                <a href="{{ url_for('contact') }}">Contact Us</a>
+                            </h3>
+                        </div>
+
+                        <div class="cta-image wow fadeInUp" data-wow-delay=".5s">
+                            <img src="{{ url_for('static', filename='img/home-1/cta-img.png') }}" alt="img">
+                        </div>
+
+                        <div class="contact-right wow fadeInUp" data-wow-delay=".7s">
+                            <div class="contact-info">
+                                <h3>Call Us</h3>
+                                <p>
+                                    <a href="https://wa.me/923092486110">
+                                        +92 309 2486110
+                                    </a>
+                                </p>
+                            </div>
+                            <a href="{{ url_for('contact') }}" class="theme-btn">
+                                Get Started
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Section Start -->
+
+            <footer class="footer-section fix bg-cover footer-bg">
+                <div class="container">
+                    <div class="footer-top-wrapper">
+                        <div class="social-icon d-flex align-items-center">
+                            <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
+
+                        <a href="{{ url_for('home') }}" class="footer-logo">
+                            <img src="{{ url_for('static', filename='img/logo/black-logo.svg') }}"
+                                alt="AFYRA Mini Games">
+                        </a>
+
+                        <div class="location-info">
+                            <div class="icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <p>
+                                ST-16 University Road, Block 5, Gulshan-e-Iqbal,
+                                Karachi, Sindh, Pakistan
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper line-slider mt-0">
+                    <div class="swiper-wrapper gt-slide-transtion">
+                        {% for _ in range(6) %}
+                        <div class="swiper-slide gt-brand-slide-element">
+                            <span class="line1"></span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="container">
+                    <div class="footer-widget-wrapper">
+                        <div class="row">
+
+                            <div class="col-xl-4 col-lg-4 col-md-6">
+                                <div class="footer-widget-items">
+                                    <div class="widget-head">
+                                        <h3>Mini <span>Games</span></h3>
+                                    </div>
+                                    <ul class="footer-list-items">
+                                        <li><a href="{{ url_for('snakegame') }}">Snake Game</a></li>
+                                        <li><a href="{{ url_for('typingtest') }}">Typing Speed Test</a></li>
+                                        <li><a href="{{ url_for('snakegame') }}">Leaderboard System</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-4 col-lg-4 col-md-6">
+                                <div class="footer-widget-items">
+                                    <div class="widget-head">
+                                        <h3>Game <span>Modes</span></h3>
+                                    </div>
+                                    <ul class="footer-list-items">
+                                        <li><a href="{{ url_for('snakegame') }}">Easy Mode</a></li>
+                                        <li><a href="{{ url_for('snakegame') }}">Medium Mode</a></li>
+                                        <li><a href="{{ url_for('snakegame') }}">Hard Mode</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-4 col-lg-4 col-md-12">
+                                <div class="footer-widget-items">
+                                    <div class="widget-head">
+                                        <h3>AFYRA <span>Info</span></h3>
+                                    </div>
+                                    <ul class="footer-list-items">
+                                        <li><a href="{{ url_for('about') }}">About AFYRA</a></li>
+                                        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                                        <li>
+                                            <a href="mailto:safnan123456@gmail.com" class="contact-txt-email">
+                                                safnan123456@gmail.com
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div dir="rtl" class="swiper line-slider2 mt-0">
+                    <div class="swiper-wrapper gt-slide-transtion">
+                        {% for _ in range(6) %}
+                        <div class="swiper-slide gt-brand-slide-element">
+                            <span class="line1"></span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <p class="footer-bottom-text">
+                    © 2025 <b>AFYRA Mini Games</b>. All Rights Reserved.
+                </p>
+            </footer>
+
+
+
+        </div>
+    </div>
+
+
+
+
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/viewport.jquery.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.nice-select.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.waypoints.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.counterup.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/parallaxie.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/swiper-bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.meanmenu.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.magnific-popup.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/gsap.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/gsap-scroll-to-plugin.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/gsap-scroll-smoother.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/gsap-scroll-trigger.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/SplitText.min.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/wow.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/splitType.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script-gsap.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+
+</body>
+
+</html>
